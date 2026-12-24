@@ -160,8 +160,15 @@ body{overflow:hidden;background:#17100d;color:#fff}
  const defaultMessage='Feliz vespera de Natal🎄';
  const params=new URLSearchParams(location.search),custom=params.get('msg');
  const isMainMessage=!custom||custom===defaultMessage;
- document.getElementById('letterTitle').textContent=isMainMessage?'Feliz vespera de Natal🎄':'Uma mensagem de Natal';
- document.getElementById('letterMessage').textContent=isMainMessage?'':custom;
+ const titleEl=document.getElementById('letterTitle');
+ titleEl.textContent=isMainMessage?'Feliz vespera de Natal🎄':custom;
+ document.getElementById('letterMessage').textContent='';
+ if(!isMainMessage){
+   const n=custom.length;
+   titleEl.style.whiteSpace='pre-wrap';titleEl.style.overflowWrap='anywhere';
+   titleEl.style.fontSize=n<40?'':n<90?'1.35rem':n<180?'1.1rem':'.95rem';
+   titleEl.style.lineHeight='1.35';
+ }
  const particleField=document.getElementById('particleField');
  function launchSpiral(){
    particleField.innerHTML='';
